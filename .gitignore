@@ -1,0 +1,48 @@
+# Local environments and tooling
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Node build products
+node_modules/
+dist/
+.npm/
+*.tsbuildinfo
+
+# Private credentials and local databases
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+credentials.json
+secrets/
+
+# Do not redistribute source data, handouts or generated artifacts
+/data/*
+!/data/README.md
+/artifacts/*
+!/artifacts/README.md
+/experiments/results/
+/experiments/runs/
+project_sources/
+/Machine-Learning-Project-Assignment.pdf
