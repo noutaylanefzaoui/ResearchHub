@@ -2,9 +2,9 @@
 
 An intelligent research paper recommendation system developed as an individual university machine learning project.
 
-ResearchHub will explore personalized research-paper recommendations from implicit bookmarking histories in CiteULike-a. The planned approaches are content-based filtering (TF-IDF and LSA), collaborative filtering (weighted user-based KNN), and hybrid scoring, compared against a training-only popularity baseline. The proposed advanced features are cold-start support, evidence-based explanations, and diversity-aware reranking with MMR.
+ResearchHub explores personalized research-paper recommendations from implicit bookmarking histories in CiteULike-a. The planned approaches are content-based filtering (TF-IDF and LSA), collaborative filtering (weighted user-based KNN), and hybrid scoring, compared against a training-only popularity baseline. The proposed advanced features are cold-start support, evidence-based explanations, and diversity-aware reranking with MMR.
 
-**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender and training-only popularity baseline are implemented and validated. Collaborative and hybrid models, final test evaluation and application integration are pending.
+**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender, training-only popularity baseline, weighted user-based KNN and hybrid recommender are implemented and validated. Explanations, cold-start, diversity reranking, final test evaluation and application integration are pending.
 
 ## Architecture
 
@@ -74,10 +74,21 @@ python -m pytest -q
 
 The script fits text features, derives training-only researcher profiles, compares the approved lexical/semantic weight candidates against popularity, and saves validation results and model artifacts locally. It does not access the final test partition. See [M3 content engine](docs/content_engine.md).
 
+## Collaborative and hybrid recommendation validation
+
+After regenerating the M3 artifacts and processed dataset:
+
+```bash
+python -m experiments.hybrid_validation
+python -m pytest -q
+```
+
+The experiment validates neighborhood size, freezes it, then selects the content weight by mean NDCG@10. It reproduces the M3 baseline and content metrics without opening final test labels. See [M4 collaborative and hybrid engine](docs/hybrid_engine.md).
+
 ## Documentation
 
 - [Foundation and technical decision record](docs/foundation.md)
 - [Experiment protocol](experiments/README.md)
 - [Data pipeline and quality audit](docs/data_pipeline.md)
 
-See the [measured validation results](docs/content_engine.md#actual-results). Final test claims remain pending.
+See the [measured content validation results](docs/content_engine.md#actual-results) and [M4 comparison](docs/hybrid_engine.md#actual-results). Final test claims remain pending.

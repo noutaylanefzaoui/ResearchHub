@@ -1,0 +1,129 @@
+{
+  "protocol": "sequential validation on full eligible catalog; train-only profiles, KNN and popularity; final test untouched",
+  "split": "validation",
+  "k": 10,
+  "researchers": 5551,
+  "catalog_size": 16980,
+  "training_interactions": 147698,
+  "validation_interactions": 18327,
+  "selected_beta": 1.0,
+  "q_candidates": [
+    20,
+    50,
+    100
+  ],
+  "selected_q": 20,
+  "alpha_candidates": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "selected_alpha": 0.5,
+  "selection_metric": "mean NDCG@10",
+  "cf_metrics": {
+    "20": {
+      "precision": 0.05330571068275955,
+      "recall": 0.20240680472785055,
+      "ndcg": 0.1396478380039948,
+      "map": 0.0916296566132072,
+      "mrr": 0.1651982482778743
+    },
+    "50": {
+      "precision": 0.05177445505314318,
+      "recall": 0.19450088002538407,
+      "ndcg": 0.133795054489475,
+      "map": 0.08706770748158608,
+      "mrr": 0.1591098272011625
+    },
+    "100": {
+      "precision": 0.0495045937668881,
+      "recall": 0.18398771717432183,
+      "ndcg": 0.12756300103425403,
+      "map": 0.08271958223997643,
+      "mrr": 0.1539420181691848
+    }
+  },
+  "metrics": {
+    "popularity": {
+      "precision": 0.003332732840929561,
+      "recall": 0.010623583984848533,
+      "ndcg": 0.007456142853702337,
+      "map": 0.004164361460070729,
+      "mrr": 0.011317494631311972
+    },
+    "content": {
+      "precision": 0.022716627634660067,
+      "recall": 0.10579232812511422,
+      "ndcg": 0.06430801948655836,
+      "map": 0.03971689333439352,
+      "mrr": 0.07164810859190238
+    },
+    "collaborative": {
+      "precision": 0.05330571068275955,
+      "recall": 0.20240680472785055,
+      "ndcg": 0.1396478380039948,
+      "map": 0.0916296566132072,
+      "mrr": 0.1651982482778743
+    },
+    "hybrid_alpha_0.25": {
+      "precision": 0.055647631057467006,
+      "recall": 0.21490689131290078,
+      "ndcg": 0.14697956265910034,
+      "map": 0.09666551526900567,
+      "mrr": 0.17177235332973098
+    },
+    "hybrid_alpha_0.50": {
+      "precision": 0.054332552693208115,
+      "recall": 0.21565071627439103,
+      "ndcg": 0.14756996139185913,
+      "map": 0.09715377732189358,
+      "mrr": 0.17397623193876172
+    },
+    "hybrid_alpha_0.75": {
+      "precision": 0.04258692127544475,
+      "recall": 0.17386764071167252,
+      "ndcg": 0.11545170833800615,
+      "map": 0.07279527421102071,
+      "mrr": 0.14021955146076967
+    }
+  },
+  "cf_popularity_fallback_users": {
+    "20": 1,
+    "50": 1,
+    "100": 1
+  },
+  "cf_users_with_fewer_than_q_neighbors": {
+    "20": 32,
+    "50": 315,
+    "100": 1384
+  },
+  "hybrid_modes": {
+    "0.25": {
+      "hybrid": 5550,
+      "content_only_fallback": 1
+    },
+    "0.50": {
+      "hybrid": 5550,
+      "content_only_fallback": 1
+    },
+    "0.75": {
+      "hybrid": 5550,
+      "content_only_fallback": 1
+    }
+  },
+  "provenance": {
+    "catalog_sha256": "cf414d1314fe0e11d00b3dfa73dc000145c0ae3967c7dd86a43fa3f1461244ec",
+    "training_sha256": "1fd9f026238a13abeeac934ad15e69b19cf4d6ade8a80ded9f523871094bb747",
+    "validation_sha256": "14b2f2f8e7754f32b54f83af365db1829ec421b8dc8196d91eb8b0ed88978779"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "batch_size": 64,
+  "threads": 4,
+  "elapsed_seconds": 114.61005052199971
+}
