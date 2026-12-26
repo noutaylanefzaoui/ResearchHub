@@ -4,7 +4,7 @@ An intelligent research paper recommendation system developed as an individual u
 
 ResearchHub explores personalized research-paper recommendations from implicit bookmarking histories in CiteULike-a. The planned approaches are content-based filtering (TF-IDF and LSA), collaborative filtering (weighted user-based KNN), and hybrid scoring, compared against a training-only popularity baseline. The proposed advanced features are cold-start support, evidence-based explanations, and diversity-aware reranking with MMR.
 
-**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender, training-only popularity baseline, weighted user-based KNN and hybrid recommender are implemented and validated. Explanations, cold-start, diversity reranking, final test evaluation and application integration are pending.
+**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender, training-only popularity baseline, weighted user-based KNN and hybrid recommender are implemented and validated. Evidence-based explanations, cold start and diversity reranking are implemented. Final test evaluation, cold-start benchmarking and application integration are pending.
 
 ## Architecture
 
@@ -92,3 +92,9 @@ The experiment validates neighborhood size, freezes it, then selects the content
 - [Data pipeline and quality audit](docs/data_pipeline.md)
 
 See the [measured content validation results](docs/content_engine.md#actual-results) and [M4 comparison](docs/hybrid_engine.md#actual-results). Final test claims remain pending.
+
+## Advanced recommendations
+
+After M4, run `python -m experiments.diversity_validation` and `python -m pytest -q`.
+See [M5 explanations, cold start and diversity](docs/advanced.md) for usage,
+model selection, evidence rules and limitations.
