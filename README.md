@@ -4,7 +4,7 @@ An intelligent research paper recommendation system developed as an individual u
 
 ResearchHub will explore personalized research-paper recommendations from implicit bookmarking histories in CiteULike-a. The planned approaches are content-based filtering (TF-IDF and LSA), collaborative filtering (weighted user-based KNN), and hybrid scoring, compared against a training-only popularity baseline. The proposed advanced features are cold-start support, evidence-based explanations, and diversity-aware reranking with MMR.
 
-**Current status:** foundation only. No dataset has been formally processed, recommendation models trained, or evaluation results produced yet.
+**Current status:** foundation and reproducible data pipeline implemented. The pinned CiteULike-a dataset has been audited and processed locally; no recommendation models have been trained or evaluated yet.
 
 ## Architecture
 
@@ -39,7 +39,7 @@ python -m pytest -q
 On Windows PowerShell, replace the activation command with:
 
 ```powershell
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 `requirements.in` records direct dependencies; `requirements.txt` pins the resolved Python 3.12 dependency set. Install on a compatible platform, and report any platform-specific dependency issues rather than silently upgrading.
@@ -54,11 +54,19 @@ Visit http://127.0.0.1:8000/health to check API availability. This endpoint is a
 
 ## Dataset provenance
 
-Planned data source: [CiteULike-a, pinned revision](https://github.com/js05212/citeulike-a/tree/91b603922d7f2d3db18071d4798bf78c9c5d1680). Data acquisition instructions, verified EDA counts and preprocessing decisions will be added during the next milestone. No dataset is distributed from this repository.
+Planned data source: [CiteULike-a, pinned revision](https://github.com/js05212/citeulike-a/tree/91b603922d7f2d3db18071d4798bf78c9c5d1680). No dataset is distributed from this repository. Acquire it yourself and regenerate the processed data:
+
+```bash
+python scripts/acquire_data.py
+python -m ml.data_pipeline
+```
+
+See [Data pipeline and quality audit](docs/data_pipeline.md) for actual counts, quality decisions, split protocol and source fingerprints.
 
 ## Documentation
 
 - [Foundation and technical decision record](docs/foundation.md)
 - [Experiment protocol](experiments/README.md)
+- [Data pipeline and quality audit](docs/data_pipeline.md)
 
 No experimental performance claims are made at this stage.

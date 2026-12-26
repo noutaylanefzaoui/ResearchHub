@@ -41,3 +41,7 @@ The connected GitHub account identity was verified and the user authorized a pub
 ## Next milestone
 
 Only after remote publication has been verified: pinned CiteULike-a dataset acquisition, formal EDA, data quality checks, ID mapping and deterministic split implementation.
+
+## Publication verification (2026-12-26)
+
+The student completed publication. The verified remote main commit is `42943eff7c39305798d2b2f5de1b4653ea123452`. Its source tree exactly matched the original tested foundation; all 11 tests passed again. M1 is complete.
