@@ -4,7 +4,7 @@ An intelligent research paper recommendation system developed as an individual u
 
 ResearchHub will explore personalized research-paper recommendations from implicit bookmarking histories in CiteULike-a. The planned approaches are content-based filtering (TF-IDF and LSA), collaborative filtering (weighted user-based KNN), and hybrid scoring, compared against a training-only popularity baseline. The proposed advanced features are cold-start support, evidence-based explanations, and diversity-aware reranking with MMR.
 
-**Current status:** foundation and reproducible data pipeline implemented. The pinned CiteULike-a dataset has been audited and processed locally; no recommendation models have been trained or evaluated yet.
+**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender and training-only popularity baseline are implemented and validated. Collaborative and hybrid models, final test evaluation and application integration are pending.
 
 ## Architecture
 
@@ -63,10 +63,21 @@ python -m ml.data_pipeline
 
 See [Data pipeline and quality audit](docs/data_pipeline.md) for actual counts, quality decisions, split protocol and source fingerprints.
 
+## Content recommendation validation
+
+With the processed dataset available:
+
+```bash
+python -m experiments.content_validation
+python -m pytest -q
+```
+
+The script fits text features, derives training-only researcher profiles, compares the approved lexical/semantic weight candidates against popularity, and saves validation results and model artifacts locally. It does not access the final test partition. See [M3 content engine](docs/content_engine.md).
+
 ## Documentation
 
 - [Foundation and technical decision record](docs/foundation.md)
 - [Experiment protocol](experiments/README.md)
 - [Data pipeline and quality audit](docs/data_pipeline.md)
 
-No experimental performance claims are made at this stage.
+See the [measured validation results](docs/content_engine.md#actual-results). Final test claims remain pending.

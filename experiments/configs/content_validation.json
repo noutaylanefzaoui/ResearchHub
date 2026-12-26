@@ -1,0 +1,78 @@
+{
+  "protocol": "all known train users; full eligible catalog; train-only profiles and popularity; validation labels only",
+  "split": "validation",
+  "k": 10,
+  "researchers": 5551,
+  "catalog_size": 16980,
+  "training_interactions": 147698,
+  "validation_interactions": 18327,
+  "content_config": {
+    "min_df": 2,
+    "max_features": 20000,
+    "n_components": 100,
+    "seed": 42
+  },
+  "beta_candidates": [
+    0.5,
+    0.7,
+    1.0
+  ],
+  "selected_beta": 1.0,
+  "selection_metric": "mean NDCG@10",
+  "metrics": {
+    "popularity": {
+      "precision": 0.003332732840929561,
+      "recall": 0.010623583984848533,
+      "ndcg": 0.007456142853702337,
+      "map": 0.004164361460070729,
+      "mrr": 0.011317494631311972
+    },
+    "content_beta_0.50": {
+      "precision": 0.02089713565123372,
+      "recall": 0.0916069615354089,
+      "ndcg": 0.0579965217307763,
+      "map": 0.03610091408742011,
+      "mrr": 0.06795257825702779
+    },
+    "content_beta_0.70": {
+      "precision": 0.022896775355791373,
+      "recall": 0.10378458674271365,
+      "ndcg": 0.06344746759556323,
+      "map": 0.03898034554434401,
+      "mrr": 0.07181831959349513
+    },
+    "content_beta_1.00": {
+      "precision": 0.022716627634660067,
+      "recall": 0.10579232812511422,
+      "ndcg": 0.06430801948655836,
+      "map": 0.03971689333439352,
+      "mrr": 0.07164810859190238
+    }
+  },
+  "provenance": {
+    "catalog_sha256": "cf414d1314fe0e11d00b3dfa73dc000145c0ae3967c7dd86a43fa3f1461244ec",
+    "training_sha256": "1fd9f026238a13abeeac934ad15e69b19cf4d6ade8a80ded9f523871094bb747",
+    "validation_sha256": "14b2f2f8e7754f32b54f83af365db1829ec421b8dc8196d91eb8b0ed88978779"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "batch_size": 64,
+  "threads": 4,
+  "features": {
+    "tfidf_shape": [
+      16980,
+      20000
+    ],
+    "tfidf_nnz": 2800335,
+    "lsa_shape": [
+      16980,
+      100
+    ],
+    "lsa_explained_variance_ratio": 0.1006878986954689
+  }
+}
