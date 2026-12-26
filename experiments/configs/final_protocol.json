@@ -1,0 +1,12 @@
+{
+  "base_commit": "020cc4eb544e2ff6dea55c90c3c8b884a435e62d",
+  "seed": 42, "beta": 1.0, "q": 20, "alpha": 0.5, "selected_lambda": 0.7,
+  "pool": 100, "k": 10, "catalog": 16980, "researchers": 5551,
+  "reference": "train+validation", "labels": "test",
+  "cold_fraction": 0.2, "seeds": [0, 1, 3, 5],
+  "cold_targets": "all remaining bookmarks, seeds drawn only from train+validation",
+  "novelty": "negative log2 of (reference bookmarks + 1)/(total reference interactions + catalog size)",
+  "full_mrr": "move selected MMR ten to front, preserve hybrid order of remaining items",
+  "scales": [0.25, 0.5, 1.0], "warmup": 10, "requests": 100, "repeats": 3,
+  "threads": 1, "concurrency": 1
+}

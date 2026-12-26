@@ -1,0 +1,144 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "visible_cpus": 9,
+  "threads": 1,
+  "concurrency": 1,
+  "scales": {
+    "1388": {
+      "shape": [
+        1388,
+        4245
+      ],
+      "interactions": 9749,
+      "baseline_mib": 140.23828125,
+      "loaded_mib": 154.56640625,
+      "modes": {
+        "popularity": {
+          "median_ms": 0.0832205,
+          "p95_ms": 0.17603865000000002,
+          "requests_per_second": 10127.167175798744,
+          "requests": 300
+        },
+        "content": {
+          "median_ms": 0.9841340000000001,
+          "p95_ms": 2.1076917500000003,
+          "requests_per_second": 876.8553982556213,
+          "requests": 300
+        },
+        "collaborative": {
+          "median_ms": 1.095216,
+          "p95_ms": 1.8828423,
+          "requests_per_second": 831.7873087467282,
+          "requests": 300
+        },
+        "hybrid": {
+          "median_ms": 1.603109,
+          "p95_ms": 2.9097159,
+          "requests_per_second": 555.7358002292369,
+          "requests": 300
+        },
+        "diverse": {
+          "median_ms": 1.893081,
+          "p95_ms": 3.18547265,
+          "requests_per_second": 487.83916877955636,
+          "requests": 300
+        }
+      },
+      "peak_mib": 155.8515625,
+      "final_mib": 155.8515625
+    },
+    "2776": {
+      "shape": [
+        2776,
+        8490
+      ],
+      "interactions": 40529,
+      "baseline_mib": 139.85546875,
+      "loaded_mib": 166.7890625,
+      "modes": {
+        "popularity": {
+          "median_ms": 0.1352635,
+          "p95_ms": 0.2694958000000001,
+          "requests_per_second": 6458.1673180697135,
+          "requests": 300
+        },
+        "content": {
+          "median_ms": 1.7903760000000002,
+          "p95_ms": 3.68311775,
+          "requests_per_second": 489.32590346100994,
+          "requests": 300
+        },
+        "collaborative": {
+          "median_ms": 1.752394,
+          "p95_ms": 2.3453043000000005,
+          "requests_per_second": 551.5164249275806,
+          "requests": 300
+        },
+        "hybrid": {
+          "median_ms": 2.7939095,
+          "p95_ms": 4.79236765,
+          "requests_per_second": 328.7749461497324,
+          "requests": 300
+        },
+        "diverse": {
+          "median_ms": 2.725292,
+          "p95_ms": 4.47694965,
+          "requests_per_second": 345.70108503275156,
+          "requests": 300
+        }
+      },
+      "peak_mib": 168.08203125,
+      "final_mib": 168.0859375
+    },
+    "5551": {
+      "shape": [
+        5551,
+        16980
+      ],
+      "interactions": 166025,
+      "baseline_mib": 140.15625,
+      "loaded_mib": 193.953125,
+      "modes": {
+        "popularity": {
+          "median_ms": 0.2266855,
+          "p95_ms": 0.40143680000000015,
+          "requests_per_second": 3699.0583714000345,
+          "requests": 300
+        },
+        "content": {
+          "median_ms": 5.2892155,
+          "p95_ms": 9.43963015,
+          "requests_per_second": 175.81866843641205,
+          "requests": 300
+        },
+        "collaborative": {
+          "median_ms": 4.045346,
+          "p95_ms": 6.175573550000001,
+          "requests_per_second": 227.71198541768882,
+          "requests": 300
+        },
+        "hybrid": {
+          "median_ms": 7.5914315000000006,
+          "p95_ms": 12.785148150000003,
+          "requests_per_second": 121.09971200688136,
+          "requests": 300
+        },
+        "diverse": {
+          "median_ms": 7.796314499999999,
+          "p95_ms": 12.718511550000002,
+          "requests_per_second": 119.5029995011877,
+          "requests": 300
+        }
+      },
+      "peak_mib": 195.87890625,
+      "final_mib": 195.87890625
+    }
+  },
+  "explained_diverse": {
+    "median_ms": 41.88727,
+    "p95_ms": 80.77321445,
+    "requests_per_second": 20.682643459592036,
+    "requests": 300
+  }
+}
