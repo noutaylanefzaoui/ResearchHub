@@ -31,7 +31,7 @@ def acquire(destination: Path) -> None:
             raise ValueError("Existing checkout is not the pinned revision; use a new destination.")
     else:
         destination.parent.mkdir(parents=True, exist_ok=True)
-        git("clone", "--no-checkout", SOURCE, str(destination))
+        git("clone", "-c", "core.autocrlf=false", "--no-checkout", SOURCE, str(destination))
         git("checkout", "--detach", REVISION, cwd=destination)
     actual = git("rev-parse", "HEAD", cwd=destination)
     if actual != REVISION:

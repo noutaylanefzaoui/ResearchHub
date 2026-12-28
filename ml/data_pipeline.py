@@ -243,14 +243,15 @@ def audit_and_prepare(root: Path, output: Path, reports: Path) -> dict:
             "text": normalize_text(row["raw.title"] + " " + row["raw.abstract"]),
         } for i, row in enumerate(papers)
     ])
-    cleaned.to_csv(output / "papers.csv", index=False)
-    interactions.to_csv(output / "interactions.csv", index=False)
-    tags.to_csv(output / "paper_tags.csv", index=False)
-    pd.DataFrame({"tag_id": range(len(tag_labels)), "tag": tag_labels}).to_csv(output / "tags.csv", index=False)
-    split.to_csv(output / "splits.csv", index=False)
+    # Stable bytes across Windows and Linux for the recorded input digests.
+    cleaned.to_csv(output / "papers.csv", index=False, lineterminator="\n")
+    interactions.to_csv(output / "interactions.csv", index=False, lineterminator="\n")
+    tags.to_csv(output / "paper_tags.csv", index=False, lineterminator="\n")
+    pd.DataFrame({"tag_id": range(len(tag_labels)), "tag": tag_labels}).to_csv(output / "tags.csv", index=False, lineterminator="\n")
+    split.to_csv(output / "splits.csv", index=False, lineterminator="\n")
     for name in ("train", "validation", "test"):
         split.loc[split["split"] == name, ["historical_user_id", "paper_id"]].to_csv(
-            output / f"{name}.csv", index=False
+            output / f"{name}.csv", index=False, lineterminator="\n"
         )
     (reports / "audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     plot_audit(users, popularity, top_tags, reports)

@@ -4,14 +4,14 @@ An intelligent research paper recommendation system developed as an individual u
 
 ResearchHub explores personalized research-paper recommendations from implicit bookmarking histories in CiteULike-a. The planned approaches are content-based filtering (TF-IDF and LSA), collaborative filtering (weighted user-based KNN), and hybrid scoring, compared against a training-only popularity baseline. The proposed advanced features are cold-start support, evidence-based explanations, and diversity-aware reranking with MMR.
 
-**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender, training-only popularity baseline, weighted user-based KNN and hybrid recommender are implemented and validated. Evidence-based explanations, cold start and diversity reranking are implemented. M6 offline evaluation and benchmarking are complete. Application integration is pending.
+**Current status:** foundation, reproducible data pipeline, TF-IDF/LSA content recommender, training-only popularity baseline, weighted user-based KNN and hybrid recommender are implemented and validated. Evidence-based explanations, cold start and diversity reranking are implemented. M6 offline evaluation and benchmarking are complete. The M7 FastAPI and SQLite backend is implemented and verified. Frontend integration is pending.
 
 ## Architecture
 
 | Path | Responsibility |
 | --- | --- |
 | `frontend/` | React/Vite interface (planned) |
-| `backend/` | FastAPI application; SQLite persistence (planned) |
+| `backend/` | FastAPI application; SQLite persistence |
 | `ml/` | Data preparation, feature engineering and recommendation logic |
 | `data/` | Local source/processed data, excluded from version control |
 | `artifacts/` | Local generated model artifacts, excluded from version control |
@@ -44,13 +44,13 @@ On Windows PowerShell, replace the activation command with:
 
 `requirements.in` records direct dependencies; `requirements.txt` pins the resolved Python 3.12 dependency set. Install on a compatible platform, and report any platform-specific dependency issues rather than silently upgrading.
 
-Start the minimal API:
+Start the local API (see the dataset and content generation steps below first):
 
 ```bash
 python -m uvicorn backend.app.main:app --reload
 ```
 
-Visit http://127.0.0.1:8000/health to check API availability. This endpoint is a foundation smoke check, not a trained-model readiness check.
+Visit http://127.0.0.1:8000/health for availability, http://127.0.0.1:8000/ready for catalog and model readiness, and http://127.0.0.1:8000/docs for interactive API documentation. The local SQLite file is created automatically. See the [M7 backend setup and API contract](docs/backend.md).
 
 ## Dataset provenance
 
@@ -103,3 +103,14 @@ model selection, evidence rules and limitations.
 
 The [M6 technical report](docs/evaluation.md) compares five methods, cold-start
 behavior and performance. See [reproduction instructions](experiments/README.md#reproducing-m6).
+
+## Backend verification
+
+After generating the processed dataset and M3 artifacts:
+
+```bash
+python -m pytest -q
+python -m scripts.smoke_backend
+```
+
+The smoke script uses a temporary database and two isolated accounts. The live backend uses the frozen M6 configuration and train-plus-validation reference. See [backend documentation](docs/backend.md).
